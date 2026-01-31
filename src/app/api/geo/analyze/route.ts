@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server"
 import { scrapeUrls } from "@/lib/geo/scraper"
 import { analyze } from "@/lib/geo/analyzer"
-import { generateAnswer } from "@/lib/geo/gemini"
+import { generateAnswer } from "@/lib/geo/ai"
 
 export async function POST(req: Request) {
   try {
