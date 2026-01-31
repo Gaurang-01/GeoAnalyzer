@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import Image from "next/image"
+// Image import removed as it is no longer used
 import { Button } from "@/components/ui/button"
 import { Menu, X } from "lucide-react"
 import { useState } from "react"
@@ -14,24 +14,13 @@ export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   return (
-    /* Key Changes: 
-       - Removed bg-background/95 and replaced with bg-transparent for the pitch-black look.
-       - Added z-50 to ensure the header stays on top of the grid and spotlight.
-    */
     <header className="sticky top-0 z-50 w-full border-b border-white/10 bg-transparent backdrop-blur-md">
       <div className="container flex h-20 items-center justify-between">
         <div className="flex items-center gap-8">
           
-          {/* Logo Replacement */}
-          <Link href="/" className="flex items-center hover:opacity-90 transition-opacity">
-            <Image 
-              src="/logo.png"          
-              alt="Geo Analyzer Logo"  
-              width={220}              
-              height={56}              
-              className="h-12 w-auto object-contain" 
-              priority                 
-            />
+          {/* Brand Text: Replaced Image with high-contrast text */}
+          <Link href="/" className="text-2xl font-bold tracking-tighter text-white hover:opacity-90 transition-opacity">
+            Geo Analyzer
           </Link>
 
           {/* Desktop Navigation */}
@@ -49,14 +38,12 @@ export function Header() {
         </div>
 
         <div className="flex items-center gap-2 md:gap-4">
-          {/* ThemeToggle has been removed to maintain a permanent dark theme */}
-          
           {/* Desktop Auth Buttons */}
           <div className="hidden md:flex items-center gap-2">
             <Button variant="ghost" size="sm" asChild className="text-white hover:text-white hover:bg-white/10">
               <Link href="/login">Sign in</Link>
             </Button>
-            <Button size="sm" asChild className="bg-white text-black hover:bg-neutral-200 px-6 font-bold">
+            <Button size="sm" asChild className="bg-white text-black hover:bg-neutral-200 px-6 font-bold transition-all">
               <Link href="/signup">Get Started</Link>
             </Button>
           </div>
