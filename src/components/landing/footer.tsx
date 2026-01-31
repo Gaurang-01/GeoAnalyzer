@@ -93,8 +93,8 @@ export function Footer() {
 						<h3 className="text-lg font-semibold">SaaS MVP</h3>
 					</div>
 					<p className="text-sm text-muted-foreground">
-						The complete platform to build and scale your SaaS product.
-						Built with modern tools and best practices.
+						Analyze, optimize, and improve your visibility in AI-generated search results.
+
 					</p>
 				</div>
 
