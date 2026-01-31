@@ -4,6 +4,7 @@ import { Inter, JetBrains_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { ThemeProvider } from "next-themes";
 import { Suspense } from "react";
+import { Chatbot } from "@/components/landing/chatbot"; //
 import "@/app/globals.css";
 
 const inter = Inter({
@@ -19,9 +20,10 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "SaaS MVP - Build and Scale Your Product",
+  // Updated from "SaaS MVP" to "Geo Analyzer"
+  title: "Geo Analyzer - Make Your Content Visible to AI Answers", 
   description:
-    "The complete platform to build and scale your SaaS product with modern tools and best practices.",
+    "Analyze and optimize your website content for generative engines like ChatGPT and Perplexity.",
   generator: "v0.app",
 };
 
@@ -36,18 +38,24 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${inter.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="font-sans antialiased">
-          <Suspense fallback={<div>Loading...</div>}>
-            <ThemeProvider
-              attribute="class"
-              defaultTheme="dark"
-              enableSystem
-              disableTransitionOnChange
-            >
+      <body className="font-sans antialiased bg-background">
+        <Suspense fallback={<div>Loading...</div>}>
+          <ThemeProvider
+            attribute="class"
+            defaultTheme="dark"
+            enableSystem
+            disableTransitionOnChange
+          >
+            {/* The main wrapper for your pages */}
+            <main className="relative flex min-h-screen flex-col">
               {children}
-            </ThemeProvider>
-          </Suspense>
-          <Analytics />
+            </main>
+
+            {/* The Floating Chatbot Component */}
+            <Chatbot /> 
+          </ThemeProvider>
+        </Suspense>
+        <Analytics />
       </body>
     </html>
   );
