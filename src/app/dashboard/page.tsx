@@ -1,60 +1,61 @@
 "use client"
 
 import { useState } from "react"
-import UrlInput from "@/components/geo/url-input"
 
 export default function DashboardPage() {
+  const [url, setUrl] = useState("")
+  const [question, setQuestion] = useState("")
   const [result, setResult] = useState<any>(null)
   const [loading, setLoading] = useState(false)
 
-  const handleAnalyze = async (payload: any) => {
+  const handleAnalyze = async () => {
     setLoading(true)
 
-    // mock result for now
-    setTimeout(() => {
-      setResult({
-        answer: "AI answer will appear here",
-        structure: { headings: ["H1", "H2"] },
-        recommendations: [
-          "Add FAQ section",
-          "Add step-by-step guide",
-          "Improve content depth",
-        ],
-      })
-      setLoading(false)
-    }, 800)
+    const res = await fetch("/api/geo/analyze", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        urls: [url],      // IMPORTANT: array
+        query: question,  // IMPORTANT: matches route.ts
+      }),
+    })
+
+    const data = await res.json()
+    setResult(data)
+    setLoading(false)
   }
 
   return (
-    <div className="p-10 space-y-10">
+    <div className="p-6 space-y-4">
+      <h1 className="text-2xl font-bold">GEO Analyzer Dashboard</h1>
 
-      <h1 className="text-3xl font-bold">GEO Analyzer Dashboard</h1>
+      <input
+        placeholder="Enter URL"
+        value={url}
+        onChange={(e) => setUrl(e.target.value)}
+        className="border p-2 w-full"
+      />
 
-      <UrlInput onSubmit={handleAnalyze} />
+      <input
+        placeholder="Ask AI (optional)"
+        value={question}
+        onChange={(e) => setQuestion(e.target.value)}
+        className="border p-2 w-full"
+      />
 
-      {loading && <p>Analyzing... 🤖</p>}
+      <button
+        onClick={handleAnalyze}
+        className="bg-black text-white px-4 py-2 rounded"
+      >
+        {loading ? "Analyzing..." : "Analyze"}
+      </button>
 
       {result && (
-        <>
-          <div className="border p-6 rounded-lg">
-            <h2 className="font-semibold mb-2">AI Answer</h2>
-            {result.answer}
-          </div>
-
-          <div className="border p-6 rounded-lg">
-            <h2 className="font-semibold mb-2">Structure</h2>
-            <pre>{JSON.stringify(result.structure, null, 2)}</pre>
-          </div>
-
-          <div className="border p-6 rounded-lg">
-            <h2 className="font-semibold mb-2">Recommendations</h2>
-            <ul className="list-disc ml-6">
-              {result.recommendations.map((r: string, i: number) => (
-                <li key={i}>{r}</li>
-              ))}
-            </ul>
-          </div>
-        </>
+        <pre className="bg-gray-900 text-white p-4 rounded">
+          {JSON.stringify(result, null, 2)}
+        </pre>
       )}
     </div>
   )
