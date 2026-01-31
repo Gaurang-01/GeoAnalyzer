@@ -12,8 +12,9 @@ const features = [
   {
     title: "Structured Analysis",
     desc: "Deep dive into your data with automated structuring.",
-    // Using the Gemini generated file from your screenshot
-    bgImage: "/Gemini_Generated_Image_eb3x83eb3... U.jpeg", 
+    // 1. Check if this filename is EXACTLY correct in your /public folder.
+    // 2. Note: I wrapped the path in encodeURIComponent-style safety or just use clean names.
+    bgImage: "/sa.jpeg", 
     icon: GripVertical,
   },
   {
