@@ -1,3 +1,5 @@
+"use client"
+
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
@@ -5,7 +7,11 @@ import { ArrowRight, HelpCircle } from "lucide-react"
 
 export function FAQ() {
   return (
-    <section id="faq" className="bg-[#050505] text-white px-6 py-24 lg:py-40 overflow-hidden">
+    /* Key Changes: 
+      1. Changed bg-[#050505] to bg-transparent
+      2. Added relative z-10 to ensure it sits above the grid but allows the glow to pass
+    */
+    <section id="faq" className="relative bg-transparent text-white px-6 py-24 lg:py-40 overflow-hidden z-10">
       <div className="max-w-7xl mx-auto flex flex-col lg:flex-row gap-16 lg:gap-24">
         
         {/* Left Side: Sticky Header */}
@@ -37,18 +43,39 @@ export function FAQ() {
           </div>
         </div>
 
-        {/* Right Side: Accordion Placeholder */}
+        {/* Right Side: Accordion */}
         <div className="flex-1">
           <Accordion type="single" collapsible className="w-full space-y-2">
-            {/* You can manually add items here or map through a new data source */}
-            <AccordionItem value="item-1" className="border-b border-white/10 group px-2 hover:bg-white/[0.02]">
+            <AccordionItem value="item-1" className="border-b border-white/10 group px-2 hover:bg-white/[0.02] transition-colors">
               <AccordionTrigger className="text-left text-xl font-medium py-7 hover:no-underline">
                 <span className="group-hover:translate-x-2 transition-transform duration-300">
-                  Insert your custom question here?
+                  What is Generative Engine Optimization (GEO)?
                 </span>
               </AccordionTrigger>
               <AccordionContent className="text-lg text-gray-400 pb-8 pl-0 lg:pl-2">
-                Your custom answer goes here.
+                GEO is the process of optimizing your website content so that AI-driven search engines like ChatGPT, Perplexity, and Google Gemini can easily find, understand, and cite your site as a primary source.
+              </AccordionContent>
+            </AccordionItem>
+
+            <AccordionItem value="item-2" className="border-b border-white/10 group px-2 hover:bg-white/[0.02] transition-colors">
+              <AccordionTrigger className="text-left text-xl font-medium py-7 hover:no-underline">
+                <span className="group-hover:translate-x-2 transition-transform duration-300">
+                  How does the GEO Score work?
+                </span>
+              </AccordionTrigger>
+              <AccordionContent className="text-lg text-gray-400 pb-8 pl-0 lg:pl-2">
+                Our algorithm analyzes your content structure, keyword density for LLMs, and technical metadata to provide a probability score, predicting how likely an AI is to use your content in its answers.
+              </AccordionContent>
+            </AccordionItem>
+
+            <AccordionItem value="item-3" className="border-b border-white/10 group px-2 hover:bg-white/[0.02] transition-colors">
+              <AccordionTrigger className="text-left text-xl font-medium py-7 hover:no-underline">
+                <span className="group-hover:translate-x-2 transition-transform duration-300">
+                  Can Geo Analyzer help small websites?
+                </span>
+              </AccordionTrigger>
+              <AccordionContent className="text-lg text-gray-400 pb-8 pl-0 lg:pl-2">
+                Yes! Our mission is to provide a fair chance for small and new websites to compete with industry giants by focusing on content structure and AI-readability rather than just domain authority.
               </AccordionContent>
             </AccordionItem>
           </Accordion>

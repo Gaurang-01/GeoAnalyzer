@@ -4,7 +4,8 @@ import { Inter, JetBrains_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { ThemeProvider } from "next-themes";
 import { Suspense } from "react";
-import { Chatbot } from "@/components/landing/chatbot"; //
+import { Chatbot } from "@/components/landing/chatbot";
+import { GridBackground } from "@/components/landing/grid-background"; // Import here
 import "@/app/globals.css";
 
 const inter = Inter({
@@ -20,11 +21,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  // Updated from "SaaS MVP" to "Geo Analyzer"
   title: "Geo Analyzer - Make Your Content Visible to AI Answers", 
   description:
     "Analyze and optimize your website content for generative engines like ChatGPT and Perplexity.",
-  generator: "v0.app",
 };
 
 export default function RootLayout({
@@ -38,7 +37,7 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${inter.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="font-sans antialiased bg-background">
+      <body className="font-sans antialiased bg-black"> {/* Added bg-black here */}
         <Suspense fallback={<div>Loading...</div>}>
           <ThemeProvider
             attribute="class"
@@ -46,12 +45,15 @@ export default function RootLayout({
             enableSystem
             disableTransitionOnChange
           >
-            {/* The main wrapper for your pages */}
-            <main className="relative flex min-h-screen flex-col">
+            {/* 1. The Background Layer (Fixed & Underneath) */}
+            <GridBackground /> 
+
+            {/* 2. The Content Layer (Scrollable & Above) */}
+            <main className="relative z-10 flex min-h-screen flex-col">
               {children}
             </main>
 
-            {/* The Floating Chatbot Component */}
+            {/* 3. The Interactive Layer (Floating) */}
             <Chatbot /> 
           </ThemeProvider>
         </Suspense>
