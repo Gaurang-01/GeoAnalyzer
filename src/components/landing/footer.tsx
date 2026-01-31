@@ -1,110 +1,79 @@
-import Link from "next/link";
-import Image from "next/image";
+"use client"
+
+import Link from "next/link"
 
 export function Footer() {
-	return (
-		<footer className="border-t border-[dimgray] px-8 min-w-full bg-background">
-			<div className="container  py-12 md:py-16">
-				<div className="flex flex-col sm:flex-row justify-around w-full text-center gap-8">
-					<div>
-						<h4 className="text-sm font-semibold mb-4">Product</h4>
-						<ul className="space-y-2 text-sm">
-							<li>
-								<Link
-									href="#features"
-									className="text-muted-foreground hover:text-foreground transition-colors">
-									Features
-								</Link>
-							</li>
-							<li>
-								<Link
-									href="#pricing"
-									className="text-muted-foreground hover:text-foreground transition-colors">
-									Pricing
-								</Link>
-							</li>
-							<li>
-								<Link
-									href="#faq"
-									className="text-muted-foreground hover:text-foreground transition-colors">
-									FAQ
-								</Link>
-							</li>
-						</ul>
-					</div>
+  return (
+    /* Key Updates:
+       - bg-transparent allows the GridBackground and mouse glow to shine through.
+       - border-white/10 keeps the border subtle against the pitch black background.
+       - relative z-10 ensures it stays above the grid layer.
+    */
+    <footer className="relative bg-transparent border-t border-white/10 py-12 z-10">
+      <div className="container mx-auto px-6">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+          
+          {/* Brand Column */}
+          <div className="md:col-span-2 space-y-4">
+            <h2 className="text-2xl font-bold tracking-tight text-white">
+              Geo Analyzer
+            </h2>
+            <p className="text-neutral-400 max-w-xs leading-relaxed">
+              Analyze, optimize, and improve your visibility in AI-generated search results. 
+              Stay ahead in the era of generative engines.
+            </p>
+          </div>
 
-					<div>
-						<h4 className="text-sm font-semibold mb-4">Company</h4>
-						<ul className="space-y-2 text-sm">
-							<li>
-								<Link
-									href="#"
-									className="text-muted-foreground hover:text-foreground transition-colors">
-									About
-								</Link>
-							</li>
-							<li>
-								<Link
-									href="#"
-									className="text-muted-foreground hover:text-foreground transition-colors">
-									Blog
-								</Link>
-							</li>
-							<li>
-								<Link
-									href="#"
-									className="text-muted-foreground hover:text-foreground transition-colors">
-									Careers
-								</Link>
-							</li>
-						</ul>
-					</div>
+          {/* Company Column */}
+          <div className="space-y-4">
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-white">
+              Company
+            </h3>
+            <ul className="space-y-2">
+              <li>
+                <Link href="/about" className="text-neutral-400 hover:text-white transition-colors">
+                  About
+                </Link>
+              </li>
+              <li>
+                <Link href="#features" className="text-neutral-400 hover:text-white transition-colors">
+                  Features
+                </Link>
+              </li>
+            </ul>
+          </div>
 
-					<div>
-						<h4 className="text-sm font-semibold mb-4">Legal</h4>
-						<ul className="space-y-2 text-sm">
-							<li>
-								<Link
-									href="#"
-									className="text-muted-foreground hover:text-foreground transition-colors">
-									Privacy
-								</Link>
-							</li>
-							<li>
-								<Link
-									href="#"
-									className="text-muted-foreground hover:text-foreground transition-colors">
-									Terms
-								</Link>
-							</li>
-							<li>
-								<Link
-									href="#"
-									className="text-muted-foreground hover:text-foreground transition-colors">
-									Security
-								</Link>
-							</li>
-						</ul>
-					</div>
-				</div>
-				<div className="flex mt-5 flex-col">
-					<div className="flex mb-3  gap-2 items-center">
-						<Image className="w-8 h-8 rounded-full bg-gray-400 " src="/" alt="company-logo" width={32} height={32} />
-						<h3 className="text-lg font-semibold">SaaS MVP</h3>
-					</div>
-					<p className="text-sm text-muted-foreground">
-						Analyze, optimize, and improve your visibility in AI-generated search results.
+          {/* Connect Column (Optional Placeholder) */}
+          <div className="space-y-4">
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-white">
+              Connect
+            </h3>
+            <ul className="space-y-2">
+              <li>
+                <Link href="#" className="text-neutral-400 hover:text-white transition-colors">
+                  Twitter
+                </Link>
+              </li>
+              <li>
+                <Link href="#" className="text-neutral-400 hover:text-white transition-colors">
+                  LinkedIn
+                </Link>
+              </li>
+            </ul>
+          </div>
+        </div>
 
-					</p>
-				</div>
-
-				<div className="mt-12 pt-8 border-t border-border/40 text-center text-sm text-muted-foreground">
-					<p>
-						&copy; {new Date().getFullYear()} SaaS MVP. All rights
-						reserved.
-					</p>
-				</div>
-			</div>
-		</footer>
-	);
+        {/* Bottom Bar */}
+        <div className="pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+          <p className="text-sm text-neutral-500">
+            © {new Date().getFullYear()} Geo Analyzer. All rights reserved.
+          </p>
+          <div className="flex gap-6 text-sm text-neutral-500">
+            <Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
+            <Link href="/terms" className="hover:text-white transition-colors">Terms of Service</Link>
+          </div>
+        </div>
+      </div>
+    </footer>
+  )
 }

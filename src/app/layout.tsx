@@ -4,6 +4,8 @@ import { Inter, JetBrains_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { ThemeProvider } from "next-themes";
 import { Suspense } from "react";
+import { Chatbot } from "@/components/landing/chatbot";
+import { GridBackground } from "@/components/landing/grid-background"; // Import here
 import "@/app/globals.css";
 
 const inter = Inter({
@@ -19,10 +21,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "SaaS MVP - Build and Scale Your Product",
+  title: "Geo Analyzer - Make Your Content Visible to AI Answers", 
   description:
-    "The complete platform to build and scale your SaaS product with modern tools and best practices.",
-  generator: "v0.app",
+    "Analyze and optimize your website content for generative engines like ChatGPT and Perplexity.",
 };
 
 export default function RootLayout({
@@ -36,18 +37,27 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${inter.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="font-sans antialiased">
-          <Suspense fallback={<div>Loading...</div>}>
-            <ThemeProvider
-              attribute="class"
-              defaultTheme="dark"
-              enableSystem
-              disableTransitionOnChange
-            >
+      <body className="font-sans antialiased bg-black"> {/* Added bg-black here */}
+        <Suspense fallback={<div>Loading...</div>}>
+          <ThemeProvider
+            attribute="class"
+            defaultTheme="dark"
+            enableSystem
+            disableTransitionOnChange
+          >
+            {/* 1. The Background Layer (Fixed & Underneath) */}
+            <GridBackground /> 
+
+            {/* 2. The Content Layer (Scrollable & Above) */}
+            <main className="relative z-10 flex min-h-screen flex-col">
               {children}
-            </ThemeProvider>
-          </Suspense>
-          <Analytics />
+            </main>
+
+            {/* 3. The Interactive Layer (Floating) */}
+            <Chatbot /> 
+          </ThemeProvider>
+        </Suspense>
+        <Analytics />
       </body>
     </html>
   );
