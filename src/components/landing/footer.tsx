@@ -1,110 +1,48 @@
-import Link from "next/link";
-import Image from "next/image";
+"use client"
+
+import Link from "next/link"
 
 export function Footer() {
-	return (
-		<footer className="border-t border-[dimgray] px-8 min-w-full bg-background">
-			<div className="container  py-12 md:py-16">
-				<div className="flex flex-col sm:flex-row justify-around w-full text-center gap-8">
-					<div>
-						<h4 className="text-sm font-semibold mb-4">Product</h4>
-						<ul className="space-y-2 text-sm">
-							<li>
-								<Link
-									href="#features"
-									className="text-muted-foreground hover:text-foreground transition-colors">
-									Features
-								</Link>
-							</li>
-							<li>
-								<Link
-									href="#pricing"
-									className="text-muted-foreground hover:text-foreground transition-colors">
-									Pricing
-								</Link>
-							</li>
-							<li>
-								<Link
-									href="#faq"
-									className="text-muted-foreground hover:text-foreground transition-colors">
-									FAQ
-								</Link>
-							</li>
-						</ul>
-					</div>
+  const currentYear = new Date().getFullYear()
 
-					<div>
-						<h4 className="text-sm font-semibold mb-4">Company</h4>
-						<ul className="space-y-2 text-sm">
-							<li>
-								<Link
-									href="#"
-									className="text-muted-foreground hover:text-foreground transition-colors">
-									About
-								</Link>
-							</li>
-							<li>
-								<Link
-									href="#"
-									className="text-muted-foreground hover:text-foreground transition-colors">
-									Blog
-								</Link>
-							</li>
-							<li>
-								<Link
-									href="#"
-									className="text-muted-foreground hover:text-foreground transition-colors">
-									Careers
-								</Link>
-							</li>
-						</ul>
-					</div>
+  return (
+    <footer className="border-t border-border/40 bg-background py-12 md:py-16">
+      <div className="container flex flex-col gap-10 md:flex-row md:justify-between">
+        
+        {/* Branding Section */}
+        <div className="flex flex-col gap-4 max-w-sm">
+          <Link href="/" className="text-xl font-bold tracking-tighter">
+            Geo Analyzer
+          </Link>
+          <p className="text-sm text-muted-foreground leading-relaxed">
+            Analyze, optimize, and improve your visibility in AI-generated search results.
+          </p>
+        </div>
 
-					<div>
-						<h4 className="text-sm font-semibold mb-4">Legal</h4>
-						<ul className="space-y-2 text-sm">
-							<li>
-								<Link
-									href="#"
-									className="text-muted-foreground hover:text-foreground transition-colors">
-									Privacy
-								</Link>
-							</li>
-							<li>
-								<Link
-									href="#"
-									className="text-muted-foreground hover:text-foreground transition-colors">
-									Terms
-								</Link>
-							</li>
-							<li>
-								<Link
-									href="#"
-									className="text-muted-foreground hover:text-foreground transition-colors">
-									Security
-								</Link>
-							</li>
-						</ul>
-					</div>
-				</div>
-				<div className="flex mt-5 flex-col">
-					<div className="flex mb-3  gap-2 items-center">
-						<Image className="w-8 h-8 rounded-full bg-gray-400 " src="/" alt="company-logo" width={32} height={32} />
-						<h3 className="text-lg font-semibold">SaaS MVP</h3>
-					</div>
-					<p className="text-sm text-muted-foreground">
-						Analyze, optimize, and improve your visibility in AI-generated search results.
+        {/* Simplified Navigation */}
+        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
+          <div className="flex flex-col gap-3">
+            <h4 className="text-sm font-semibold uppercase tracking-wider text-foreground">
+              Company
+            </h4>
+            <nav className="flex flex-col gap-2">
+              <Link 
+                href="/about" 
+                className="text-sm text-muted-foreground hover:text-primary transition-colors"
+              >
+                About
+              </Link>
+            </nav>
+          </div>
+        </div>
+      </div>
 
-					</p>
-				</div>
-
-				<div className="mt-12 pt-8 border-t border-border/40 text-center text-sm text-muted-foreground">
-					<p>
-						&copy; {new Date().getFullYear()} SaaS MVP. All rights
-						reserved.
-					</p>
-				</div>
-			</div>
-		</footer>
-	);
+      {/* Bottom Copyright */}
+      <div className="container mt-12 pt-8 border-t border-border/40">
+        <p className="text-center text-xs text-muted-foreground">
+          © {currentYear} Geo Analyzer. All rights reserved.
+        </p>
+      </div>
+    </footer>
+  )
 }
