@@ -1,39 +1,36 @@
 import * as cheerio from "cheerio"
 
-export interface PageStructure {
-  url: string
-  h1: string[]
-  h2: string[]
-  h3: string[]
-  wordCount: number
-}
+export async function scrapeUrls(urls: string[] = []) {
+  // 🛡️ Safety check — prevents "not iterable" crash
+  if (!Array.isArray(urls)) {
+    console.warn("scrapeUrls received non-array:", urls)
+    return []
+  }
 
-export async function scrapeUrls(urls: string[]): Promise<PageStructure[]> {
-  const results: PageStructure[] = []
+  const results: any[] = []
 
   for (const url of urls) {
     try {
-      console.log("Scraping:", url)
+      if (!url) continue
 
-      const html = await fetch(url).then((r) => r.text())
+      const res = await fetch(url)
+
+      // 🛡️ skip bad responses
+      if (!res.ok) {
+        console.warn("Failed to fetch:", url)
+        continue
+      }
+
+      const html = await res.text()
+
       const $ = cheerio.load(html)
 
-      // ===== Extract headings =====
-      const h1 = $("h1")
-        .map((_, el) => $(el).text().trim())
-        .get()
+      const h1 = $("h1").map((_, el) => $(el).text().trim()).get()
+      const h2 = $("h2").map((_, el) => $(el).text().trim()).get()
+      const h3 = $("h3").map((_, el) => $(el).text().trim()).get()
 
-      const h2 = $("h2")
-        .map((_, el) => $(el).text().trim())
-        .get()
-
-      const h3 = $("h3")
-        .map((_, el) => $(el).text().trim())
-        .get()
-
-      // ===== Word count =====
-      const bodyText = $("body").text().replace(/\s+/g, " ")
-      const wordCount = bodyText.split(" ").length
+      const text = $("body").text()
+      const wordCount = text.split(/\s+/).filter(Boolean).length
 
       results.push({
         url,
@@ -43,15 +40,8 @@ export async function scrapeUrls(urls: string[]): Promise<PageStructure[]> {
         wordCount,
       })
     } catch (err) {
-      console.error("Failed scraping:", url)
-
-      results.push({
-        url,
-        h1: [],
-        h2: [],
-        h3: [],
-        wordCount: 0,
-      })
+      // 🛡️ never crash whole API because 1 site failed
+      console.error("Scrape failed:", url, err)
     }
   }
 
