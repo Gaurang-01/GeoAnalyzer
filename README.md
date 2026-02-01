@@ -1,149 +1,363 @@
-# SaaS MVP Template 🚀
+GEO Analyzer Platform
+Generative Engine Optimization (GEO) for AI Search
 
-A complete, production-ready SaaS starter template built with **Next.js 16**, **Supabase**, and modern web technologies.  
-Perfect for hackathons, MVPs, and rapid product experiments.
+Optimize your content for AI engines like ChatGPT, Gemini, Grok, Perplexity — not just Google.
 
-👉 **New here? Start with the [Setup Guide](./SETUP_GUIDE.md)**  
-💬 **Questions? Join the conversation in [Discussions](../../discussions)**
+📌 What is this?
 
----
+GEO Analyzer is an AI-powered content intelligence platform that helps you:
 
-## ✨ Features
+✅ Analyze webpage structure
+✅ Compare competitors
+✅ Detect missing topics
+✅ Generate AI summaries & FAQs
+✅ Rewrite content
+✅ Predict ranking probability
+✅ Calculate a smart GEO Score
 
-- **Authentication & Authorization**  
-  Email/password, magic links, and OAuth via Supabase Auth
-- **Database**  
-  PostgreSQL with Supabase + Row Level Security (RLS)
-- **Email Notifications**  
-  Transactional emails with Resend + React Email
-- **Dashboard**  
-  Protected admin dashboard with sidebar navigation
-- **Landing Page**  
-  Responsive marketing site with pricing & FAQ sections
-- **Dark Mode**  
-  Theme switching via `next-themes`
-- **Type Safety**  
-  End-to-end TypeScript (including database types)
-- **UI Components**  
-  shadcn/ui + Radix UI
-- **Charts & Visualizations**  
-  Recharts integration
+It helps you rank inside AI answers, not just traditional search results.
 
----
+🧠 Why GEO?
 
-## 🧰 Tech Stack
+Traditional SEO focuses on:
 
-- **Framework**: Next.js 16 (App Router)
-- **Database**: Supabase (PostgreSQL)
-- **Auth**: Supabase Auth
-- **Email**: Resend + React Email
-- **Styling**: Tailwind CSS v4
-- **UI**: shadcn/ui + Radix UI
-- **Forms**: React Hook Form + Zod
-- **Charts**: Recharts
-- **Language**: TypeScript
-- **Runtime**: Bun
+keywords
 
----
+backlinks
 
-## 🚀 Getting Started (Quick Start)
+Google ranking
 
-> For full instructions, see the **[Setup Guide](./SETUP_GUIDE.md)**
+But modern users now search using:
 
-```bash
-bun install
-bun run dev
-```
+ChatGPT
 
-Open [http://localhost:3000](http://localhost:3000) to see your app.
+Gemini
 
-## Project Structure
+Grok
 
-```
+Perplexity
+
+AI Assistants
+
+These systems prefer:
+
+✔ Structured headings
+✔ Concise answers
+✔ Topic coverage
+✔ FAQ format
+✔ Direct explanations
+
+So…
+
+👉 SEO ≠ GEO
+
+You must optimize for AI comprehension, not just crawlers.
+
+✨ Features
+🔍 Core Analysis
+
+Structured content scraping (H1/H2/H3/words)
+
+Competitor benchmarking
+
+Content gap detection
+
+Missing topic suggestions
+
+Word count comparison
+
+🤖 AI Tools
+
+AI Summary generator
+
+Auto FAQ generator
+
+Rewrite assistant
+
+Intent detection
+
+Content recommendations
+
+📊 Smart Metrics
+
+GEO Score (0–100)
+
+Ranking Probability %
+
+Competitor comparison table
+
+Readability signals
+
+AI friendliness score
+
+🛠 Platform
+
+Dashboard UI
+
+Supabase Auth
+
+Server-side scraping
+
+Next.js APIs
+
+OpenAI / Grok / Gemini support
+
+🏗 Tech Stack
+Frontend
+
+Next.js 16 (App Router)
+
+React
+
+TailwindCSS
+
+Shadcn UI
+
+Backend
+
+Next.js API Routes
+
+Cheerio (scraping)
+
+Node Fetch
+
+AI
+
+
+Grok
+
+Gemini (optional)
+
+Auth/DB
+
+Supabase
+boilerplate-v2/
+│
 ├── src/
-│   ├── app/
-│   │   ├── (auth)/              # Authentication pages (login, signup)
-│   │   ├── (dashboard)/         # Protected dashboard pages
-│   │   ├── (marketing)/         # Public marketing pages
-│   │   ├── api/                 # API routes (checkout, webhooks)
-│   │   ├── favicon.ico
-│   │   ├── globals.css          # Global styles
-│   │   ├── layout.tsx           # Root layout
-│   │   └── not-found.tsx
-│   ├── components/
-│   │   ├── dashboard/           # Dashboard-specific components
-│   │   ├── landing/             # Landing page components
-│   │   └── ui/                  # Reusable UI components (shadcn)
+│
+│   ├── app/                      # Next.js routes (UI + APIs ONLY)
+│   │
+│   │   ├── dashboard/
+│   │   │   └── page.tsx          # Main GEO dashboard UI
+│   │
+│   │   ├── (auth)/
+│   │   │   ├── login/
+│   │   │   └── signup/
+│   │
+│   │   ├── api/
+│   │   │   └── geo/
+│   │   │
+│   │   │       ├── analyze/
+│   │   │       │   └── route.ts
+│   │   │       │
+│   │   │       ├── rewrite/
+│   │   │       │   └── route.ts
+│   │   │       │
+│   │   │       ├── faq/
+│   │   │       │   └── route.ts
+│   │   │       │
+│   │   │       └── predict/
+│   │   │           └── route.ts
+│   │
+│   │   ├── layout.tsx
+│   │   ├── globals.css
+│   │   └── page.tsx
+│   │
+│   │
+│   ├── components/               # Reusable UI components only
+│   │   ├── cards/
+│   │   ├── charts/
+│   │   ├── ui/
+│   │   └── navbar.tsx
+│   │
+│   │
+│   ├── lib/                      # 🔥 ALL BUSINESS LOGIC HERE
+│   │
+│   │   ├── geo/
+│   │   │   ├── scraper.ts        # scrape URLs
+│   │   │   ├── analyzer.ts       # headings analysis
+│   │   │   ├── comparator.ts     # competitor compare
+│   │   │   ├── score.ts          # GEO score logic
+│   │   │   ├── predictor.ts      # ranking probability
+│   │   │   ├── rewrite.ts        # rewrite assistant
+│   │   │   ├── faq.ts            # FAQ generator
+│   │   │   └── ai.ts             # OpenAI/Groq/Gemini wrapper
+│   │
+│   │   └── supabase/
+│   │       └── client.ts
+│   │
+│   │
 │   ├── hooks/
-│   ├── lib/
-│   │   └── supabase/            # Supabase client utilities
-│   └── types/                   # TypeScript type definitions
-├── public/                      # Static assets
-├── scripts/                     # Database migration scripts
-├── .env                         # Environment variables
-├── bun.lock                     # Bun lock file
-├── components.json              # shadcn/ui configuration
-├── eslint.config.mjs            # ESLint configuration
-├── middleware.ts                # Next.js middleware
-├── next.config.ts               # Next.js configuration
-├── package.json                 # Package dependencies
-├── postcss.config.mjs           # PostCSS configuration
-├── tsconfig.json                # TypeScript configuration
-└── README.md                    # This file
-```
+│   │   ├── useAnalyze.ts
+│   │   └── useAuth.ts
+│   │
+│   │
+│   ├── types/
+│   │   └── geo.ts
+│   │
+│   └── utils/
+│       └── helpers.ts
+│
+│
+├── .env.local
+├── package.json
+└── README.md
 
-## Database Schema
+README.md
 
-The template includes the following tables:
+⚙️ Setup (Local)
+1️⃣ Clone repo
+git clone <repo-url>
+cd geo-analyzer
 
-- **profiles**: User profile information
+2️⃣ Install dependencies
 
-All tables include Row Level Security (RLS) policies for data protection.
+Using Bun:
 
-## Customization
+bun install
 
-### Branding
 
-- Update the app name in `components/landing/header.tsx` and `components/dashboard/sidebar.tsx`
-- Modify colors in `app/globals.css` (design tokens)
-- Update metadata in `app/layout.tsx`
-- Replace placeholder logo and favicon
+OR npm:
 
-### Features
+npm install
 
-- Add new dashboard pages in `app/(dashboard)/dashboard/`
-- Create new API routes in `app/api/`
-- Add email templates in `emails/`
-- Extend database schema with new tables in `scripts/`
+3️⃣ Environment Variables
 
-## Security Best Practices
+Create:
 
-- All database tables use Row Level Security (RLS)
-- API routes verify authentication before processing
-- Webhook endpoints verify signatures
-- Environment variables are never exposed to the client (except NEXT_PUBLIC_* vars)
-- Passwords are hashed by Supabase Auth
-- HTTPS is enforced in production
-- Payment credentials are optional and gracefully handled
+.env
 
-## Support
 
-For issues or questions:
-- Check the documentation
-- Review the code comments
-- Open an issue on GitHub
-- Contact support
+Add:
 
-## License
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_ANON_KEY=
+SUPABASE_SERVICE_ROLE_KEY=
+GROK_API_KEY=
 
-MIT License - feel free to use this template for your projects.
 
-## Credits
+⚠️ NEVER expose service keys to client
 
-Built with:
-- [Next.js](https://nextjs.org)
-- [Supabase](https://supabase.com)
-- [shadcn/ui](https://ui.shadcn.com)
-- [Stripe](https://stripe.com)
-- [Resend](https://resend.com)
-- [Vercel](https://vercel.com)
+4️⃣ Run locally
+bun run dev
+# or
+npm run dev
+
+
+Open:
+
+http://localhost:3000
+
+🚀 Deployment
+Recommended: Vercel + Supabase
+Steps:
+
+Push to GitHub
+
+Import project in Vercel
+
+Add environment variables
+
+Deploy
+
+Done 🎉
+
+📊 How GEO Score Works
+
+The GEO Score measures how well AI understands your page.
+
+Scoring Factors
+Factor	Weight
+Word count vs competitors	25%
+Heading coverage	25%
+Missing topics	25%
+AI readability	15%
+Conciseness	10%
+Final Score = 0 – 100
+
+Meaning
+Score	Interpretation
+80+	AI friendly content
+60–79	Needs improvement
+< 60	Poor AI structure
+🔁 Workflow
+Step 1
+
+Enter your page URL
+
+Step 2
+
+Add competitor URLs
+
+Step 3
+
+Enter keyword/question
+
+Step 4
+
+Run analysis
+
+Step 5
+
+Get:
+
+GEO Score
+
+AI Summary
+
+Competitor comparison
+
+Missing topics
+
+Recommendations
+
+FAQs
+
+Rewrite suggestions
+
+🧠 Example Use Cases
+Bloggers
+
+Optimize posts for AI answers
+
+Startups
+
+Improve knowledge base pages
+
+SEO teams
+
+Analyze competitors faster
+
+Hackathons
+
+Build AI-first content tools
+
+🔮 Future Roadmap
+
+Content rewrite bulk mode
+
+PDF report export
+
+Chrome extension
+
+Team collaboration
+
+Schema markup generator
+
+History tracking
+
+Internal linking suggestions
+
+AI topic clustering
+
+🔐 Security Best Practices
+
+Keep API keys server-side only
+
+Use Supabase RLS
+
+Add rate limits
+
+Cache scraping
+
+Validate URLs
