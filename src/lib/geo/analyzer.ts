@@ -1,5 +1,3 @@
-// lib/geo/analyzer.ts
-
 type Page = {
   url: string
   h1: string[]
@@ -9,67 +7,109 @@ type Page = {
 }
 
 export function analyze(user: Page[], competitors: Page[], answer: string) {
-  const userPage = user[0] || { h1: [], h2: [], h3: [], wordCount: 0, url: "" }
+  if (!user.length) return {}
 
-  // 1. Prepare Competitor Data Sets
-  const competitorH2 = new Set<string>()
-  const competitorH3 = new Set<string>()
-  
-  competitors.forEach(p => {
-    p.h2.forEach(h => competitorH2.add(h.toLowerCase()))
-    p.h3.forEach(h => competitorH3.add(h.toLowerCase()))
-  })
+  const u = user[0]
 
-  const userH2 = new Set(userPage.h2.map(h => h.toLowerCase()))
-  const userH3 = new Set(userPage.h3.map(h => h.toLowerCase()))
+  /* ========================
+     COMPETITOR BASELINES
+  ======================== */
+  const avgWords =
+    competitors.reduce((a, c) => a + c.wordCount, 0) /
+    (competitors.length || 1)
 
-  // 2. Identify Missing Topics (Gap Analysis)
-  const missingH2 = [...competitorH2].filter(h => !userH2.has(h)).slice(0, 10) // Top 10
-  const missingH3 = [...competitorH3].filter(h => !userH3.has(h)).slice(0, 10)
+  const competitorH2 = new Set(
+    competitors.flatMap((c) => c.h2.map((h) => h.toLowerCase()))
+  )
 
-  // 3. Calculate Coverage Gap
-  const avgWords = competitors.length > 0 
-    ? competitors.reduce((a, c) => a + c.wordCount, 0) / competitors.length 
-    : 0
-  const coverageGap = avgWords - userPage.wordCount
+  const competitorH3 = new Set(
+    competitors.flatMap((c) => c.h3.map((h) => h.toLowerCase()))
+  )
 
-  // 4. Generate the Comparison Table
-  // This was missing in your previous code but required by the frontend
-  const table = competitors.map(c => ({
-    url: c.url,
-    h1: c.h1.length,
-    h2: c.h2.length,
-    h3: c.h3.length,
-    words: c.wordCount
-  }))
+  const yourH2 = new Set(u.h2.map((h) => h.toLowerCase()))
+  const yourH3 = new Set(u.h3.map((h) => h.toLowerCase()))
 
-  // 5. Generate Recommendations
-  const recommendations = []
+  /* ========================
+     COVERAGE SCORE (40)
+  ======================== */
+  const matchedH2 = [...competitorH2].filter((h) => yourH2.has(h)).length
+  const coverageRatio =
+    competitorH2.size === 0 ? 1 : matchedH2 / competitorH2.size
 
-  if (missingH2.length > 0) {
-    recommendations.push(`**Content Gap:** Your competitors cover these main topics (H2) that you miss: ${missingH2.join(", ")}.`)
-  }
-  
-  if (coverageGap > 300) {
-    recommendations.push(`**Depth Issue:** Your content is significantly shorter (${userPage.wordCount} words) than the competitor average (${Math.round(avgWords)} words). Consider expanding.`)
-  } else if (coverageGap < -200) {
-    recommendations.push(`**Conciseness:** Your content is much longer than competitors. Ensure you aren't fluffing content; Generative AI prefers direct answers.`)
-  }
+  const coverageScore = coverageRatio * 40
 
-  if (userPage.h1.length === 0) {
-    recommendations.push(`**Structure:** You are missing an H1 tag. AI models rely on H1s to understand the primary topic.`)
-  }
+  /* ========================
+     DEPTH SCORE (20)
+  ======================== */
+  const ratio = u.wordCount / (avgWords || 1)
 
-  // Fallback if good
-  if (recommendations.length === 0) {
-    recommendations.push("Great job! Your content structure aligns well with top competitors.")
-  }
+  let depthScore = 0
+
+  if (ratio > 0.9 && ratio < 1.3) depthScore = 20
+  else if (ratio > 0.7 && ratio < 1.5) depthScore = 14
+  else depthScore = 8
+
+  /* ========================
+     STRUCTURE SCORE (15)
+  ======================== */
+  const structureScore =
+    Math.min(u.h2.length / 10, 1) * 10 +
+    Math.min(u.h3.length / 15, 1) * 5
+
+  /* ========================
+     READABILITY SCORE (15)
+  ======================== */
+  const wordsPerHeading =
+    u.wordCount / (u.h2.length + u.h3.length + 1)
+
+  let readabilityScore = 0
+
+  if (wordsPerHeading < 150) readabilityScore = 15
+  else if (wordsPerHeading < 250) readabilityScore = 10
+  else readabilityScore = 5
+
+  /* ========================
+     GAP PENALTY (10)
+  ======================== */
+  const missingH2 = [...competitorH2].filter((h) => !yourH2.has(h))
+  const gapPenalty = Math.max(10 - missingH2.length * 2, 0)
+
+  /* ========================
+     FINAL GEO SCORE
+  ======================== */
+  const geoScore = Math.round(
+    coverageScore +
+      depthScore +
+      structureScore +
+      readabilityScore +
+      gapPenalty
+  )
+
+  /* ========================
+     RECOMMENDATIONS
+  ======================== */
+  const recommendations: string[] = []
+
+  if (missingH2.length)
+    recommendations.push(
+      `Add missing sections: ${missingH2.slice(0, 5).join(", ")}`
+    )
+
+  if (ratio < 0.8)
+    recommendations.push("Increase content depth (add more detailed sections)")
+
+  if (ratio > 1.6)
+    recommendations.push("Content too long → remove fluff for AI clarity")
+
+  if (wordsPerHeading > 250)
+    recommendations.push("Break large paragraphs into more headings")
+
+  if (!u.h3.length)
+    recommendations.push("Add H3 sub-sections for better structure")
 
   return {
+    geoScore,
     missingH2,
-    missingH3,
-    coverageGap,
-    table, // ✅ Now included
-    recommendations
+    recommendations,
   }
 }
